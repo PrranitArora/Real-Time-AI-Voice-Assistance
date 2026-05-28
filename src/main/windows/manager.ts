@@ -42,6 +42,8 @@ export function createMainWindow(): BrowserWindow {
     autoHideMenuBar: true,
     // No OS title bar / window controls — close via taskbar or Alt+F4.
     frame: false,
+    // Stay visible over other windows so the tool remains usable during interviews/calls.
+    alwaysOnTop: true,
     // Transparent client area so the OS translucency material shows through.
     backgroundColor: '#00000000',
     // Windows 11 acrylic blur; macOS vibrancy. No-op on other platforms.
@@ -57,6 +59,9 @@ export function createMainWindow(): BrowserWindow {
       nodeIntegration: false
     }
   })
+
+  // Escalate to 'screen-saver' level so it floats above taskbars and fullscreen apps.
+  mainWindow.setAlwaysOnTop(true, 'screen-saver')
 
   // Exclude from capture immediately, and re-assert once the native window is
   // realized (some platforms require the HWND to exist first).
